@@ -1,0 +1,9 @@
+{
+  "name": "sapri-friend-fight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sapri Friend Fight Android game",
+  "scripts": {
+    "build": "echo Static game assets ready"
+  }
+}

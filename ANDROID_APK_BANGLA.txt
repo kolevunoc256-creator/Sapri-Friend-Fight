@@ -1,0 +1,18 @@
+সাপরি ফ্রেন্ড ফাইট APK তৈরি (Android ফোন থেকেই)
+
+এই ZIP-এ গেমের HTML5 ফাইল ও GitHub Actions build workflow আছে। এই চ্যাটের পরিবেশে Android SDK/Gradle নেই, তাই APK এখনই কম্পাইল করা সম্ভব হয়নি।
+
+APK বানানোর ধাপ:
+1. ZIP extract করুন।
+2. GitHub-এ একটি নতুন repository তৈরি করুন: https://github.com/new
+3. ZIP-এর ভেতরের সব ফাইল repository-তে upload করুন (index.html নয়, পুরো www ফোল্ডারসহ; .github ফোল্ডারটিও রাখুন)।
+4. Commit changes করুন।
+5. Repository-এর Actions tab খুলুন।
+6. "Build Sapri Friend Fight APK" workflow নির্বাচন করে Run workflow চাপুন।
+7. Build শেষ হলে workflow run-এর নিচে Artifacts থেকে "Sapri-Friend-Fight-APK" ডাউনলোড করুন।
+8. ZIP extract করে app-debug.apk ইনস্টল করুন।
+
+প্রথমবার GitHub Actions চালাতে repository-তে Actions enabled থাকতে হবে।
+ইনস্টল করার সময় Android অনুমতি চাইলে শুধু GitHub/Browser বা File Manager-এর জন্য install unknown apps অনুমতি দিন; ইনস্টলের পর চাইলে বন্ধ করুন।
+
+নোট: এটি debug-signed APK। ব্যক্তিগত পরীক্ষা ও বন্ধুদের সঙ্গে খেলার জন্য। Play Store release-এর জন্য আলাদা signing দরকার।

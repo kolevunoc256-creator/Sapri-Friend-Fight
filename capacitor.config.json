@@ -1,0 +1,8 @@
+{
+  "appId": "com.saprifriendfight.game",
+  "appName": "সাপরি ফ্রেন্ড ফাইট",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

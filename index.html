@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10162d">
+<title>সাপরি ফ্রেন্ড ফাইট</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1022;color:#fff;font-family:system-ui,Arial;touch-action:none}
+#app{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0,#26396c,#10162d 65%)}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;gap:8px}
+.logo{font-weight:1000;font-size:clamp(17px,4vw,28px);letter-spacing:1px;text-shadow:0 3px 0 #6a2ab7}
+button{border:0;color:#fff;font-weight:800;border-radius:12px;padding:10px 14px;background:linear-gradient(135deg,#7046ff,#3e82ff);box-shadow:0 4px 0 #252d68}
+#arena{position:relative;flex:1;min-height:0;margin:4px 10px;border:2px solid #7a8cff;border-radius:18px;overflow:hidden;background:linear-gradient(#69b7e9 0 54%,#e9b96a 54% 57%,#59402f 57%);box-shadow:0 0 24px #536dff55}
+.skyline{position:absolute;inset:28% 0 42%;background:repeating-linear-gradient(90deg,#364a72 0 55px,#53688c 55px 95px,#2b3d62 95px 150px);opacity:.9}
+.audience{position:absolute;bottom:38%;height:13%;width:100%;background:radial-gradient(circle,#f9d76b 0 4px,transparent 5px) 0 0/26px 24px,radial-gradient(circle,#e85e73 0 4px,transparent 5px) 13px 10px/26px 24px}
+.floor{position:absolute;bottom:0;height:39%;width:100%;background:repeating-linear-gradient(0deg,#684a32 0 18px,#75553a 18px 20px);border-top:7px solid #d5a15b}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:start;gap:8px;z-index:5}
+.playerhud{width:42%;font-size:12px;font-weight:900}.playerhud.right{text-align:right}
+.bar{height:13px;border:2px solid white;background:#28304d;border-radius:20px;overflow:hidden;margin-top:3px}.fill{height:100%;background:linear-gradient(90deg,#39e879,#d9ef57);width:100%;transition:width .12s}
+.energy{height:6px;margin-top:3px;background:#28304d;border-radius:10px;overflow:hidden}.energy>div{height:100%;width:35%;background:#36d9ff}
+.timer{font-size:25px;font-weight:1000;text-shadow:0 3px #111}
+.fighter{position:absolute;bottom:16%;width:100px;height:185px;z-index:4;transition:filter .1s}
+.fighter .head{position:absolute;top:0;left:24px;width:58px;height:65px;border:3px solid #171b2d;border-radius:45% 45% 42% 42%;overflow:hidden;background:#ddd;box-shadow:0 3px 0 #222}
+.fighter .head img{width:100%;height:100%;object-fit:cover}
+.fighter .body{position:absolute;top:61px;left:17px;width:72px;height:78px;border:3px solid #171b2d;border-radius:18px 18px 10px 10px;background:#222}
+.fighter.p2 .body{background:#657b35}
+.arm{position:absolute;top:72px;width:23px;height:65px;border:3px solid #171b2d;border-radius:15px;background:#d39a72;transform-origin:top center}
+.arm.a1{left:0;transform:rotate(24deg)}.arm.a2{right:0;transform:rotate(-30deg)}
+.leg{position:absolute;top:132px;width:27px;height:52px;border:3px solid #171b2d;border-radius:10px;background:#27334a;transform-origin:top center}
+.leg.l1{left:22px}.leg.l2{right:20px}
+.fighter.p2 .leg{background:#20283c}
+.fighter.attack .arm.a2{transform:rotate(-100deg);height:78px}.fighter.kick .leg.l2{transform:rotate(-65deg);height:65px}.fighter.hit{filter:brightness(2) sepia(1)}
+.nameplate{position:absolute;bottom:-17px;width:100%;text-align:center;font-weight:1000;font-size:12px;text-shadow:0 2px #000}
+.controls{display:flex;justify-content:space-between;gap:8px;padding:9px 10px 13px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(42px,1fr));gap:6px;width:49%}
+.pad button{padding:12px 3px;font-size:clamp(10px,2.5vw,14px);min-height:47px;background:linear-gradient(135deg,#354b83,#25345f)}
+.pad .hitbtn{background:linear-gradient(135deg,#ed4e68,#a91e50)}.pad .kickbtn{background:linear-gradient(135deg,#f49b36,#b65b13)}.pad .special{background:linear-gradient(135deg,#9b54ff,#5423a4)}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:40px}
+#overlay{position:absolute;inset:0;background:#070b1bdc;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#overlay h1{font-size:clamp(27px,7vw,48px);margin:0 0 8px;text-shadow:0 4px #713cff}
+#overlay p{max-width:520px;line-height:1.5;color:#dce4ff}
+#message{font-size:22px;font-weight:1000;color:#ffe56b;min-height:28px}
+.small{font-size:11px;color:#c8d0ee}
+@media(max-height:500px){header{padding:3px 10px}.fighter{transform:scale(.78);transform-origin:bottom center}.controls{padding:4px 8px}.pad button{min-height:36px;padding:5px 2px}.fighter{bottom:12%}}
+</style></head>
+<body><div id="app">
+<header><div class="logo">🥊 SAPRI FRIEND FIGHT</div><button id="pause">Ⅱ PAUSE</button></header>
+<div id="arena">
+<div class="skyline"></div><div class="audience"></div><div class="floor"></div>
+<div class="hud">
+ <div class="playerhud"><div>PLAYER 1</div><div class="bar"><div class="fill" id="hp1"></div></div><div class="energy"><div></div></div></div>
+ <div class="center"><div class="timer" id="timer">99</div><div class="small">ROUND 1</div></div>
+ <div class="playerhud right"><div>PLAYER 2</div><div class="bar"><div class="fill" id="hp2"></div></div><div class="energy"><div></div></div></div>
+</div>
+<div class="fighter p1" id="f1" style="left:13%"><div class="head"><img src="assets/player1.jpg"></div><div class="body"></div><div class="arm a1"></div><div class="arm a2"></div><div class="leg l1"></div><div class="leg l2"></div><div class="nameplate">PLAYER 1</div></div>
+<div class="fighter p2" id="f2" style="left:72%"><div class="head"><img src="assets/player2.jpg"></div><div class="body"></div><div class="arm a1"></div><div class="arm a2"></div><div class="leg l1"></div><div class="leg l2"></div><div class="nameplate">PLAYER 2</div></div>
+<div id="overlay"><h1>সাপরি ফ্রেন্ড ফাইট</h1><p>দুই বন্ধু, এক অ্যারেনা!<br>একই ফোনে ২ জন খেলো। প্রতিপক্ষের Health শূন্য করো!</p><button id="start">▶ START FIGHT</button><p class="small">P1: A/D move · W jump · F punch · G kick · H special<br>P2: ←/→ move · ↑ jump · K punch · L kick · ; special</p></div>
+<div id="message"></div>
+</div>
+<div class="controls">
+<div class="pad" id="pad1">
+<button data-p="1" data-a="left">◀</button><button data-p="1" data-a="jump">⬆ JUMP</button><button data-p="1" data-a="right">▶</button>
+<button class="hitbtn" data-p="1" data-a="punch">PUNCH</button><button class="kickbtn" data-p="1" data-a="kick">KICK</button><button class="special" data-p="1" data-a="special">SPECIAL</button>
+</div>
+<div class="pad" id="pad2">
+<button data-p="2" data-a="left">◀</button><button data-p="2" data-a="jump">⬆ JUMP</button><button data-p="2" data-a="right">▶</button>
+<button class="hitbtn" data-p="2" data-a="punch">PUNCH</button><button class="kickbtn" data-p="2" data-a="kick">KICK</button><button class="special" data-p="2" data-a="special">SPECIAL</button>
+</div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let game=false,paused=false,time=99,hp=[100,100],x=[13,72],y=[0,0],energy=[35,35],keys={},last=0;
+const fighters=[$('f1'),$('f2')];
+function render(){fighters.forEach((f,i)=>{f.style.left=x[i]+'%';f.style.bottom=(16+y[i])+'%'});$('hp1').style.width=hp[0]+'%';$('hp2').style.width=hp[1]+'%';$('timer').textContent=time}
+function act(p,a){if(!game||paused)return;let i=p-1,opp=1-i;
+ if(a==='left')x[i]=Math.max(2,x[i]-2.3); if(a==='right')x[i]=Math.min(88,x[i]+2.3);
+ if(a==='jump'){if(y[i]===0){y[i]=23;setTimeout(()=>{y[i]=0;render()},430)}}
+ if(['punch','kick','special'].includes(a)){
+  if(a==='special'&&energy[i]<25){$('message').textContent='ENERGY LOW!';return}
+  let reach=Math.abs(x[i]-x[opp])<=(a==='special'?25:17);
+  fighters[i].classList.remove('attack','kick');fighters[i].classList.add(a==='kick'?'kick':'attack');
+  setTimeout(()=>fighters[i].classList.remove('attack','kick'),230);
+  if(a==='special')energy[i]-=25;
+  if(reach){let damage=a==='punch'?7:a==='kick'?11:22;hp[opp]=Math.max(0,hp[opp]-damage);x[opp]=Math.min(88,Math.max(2,x[opp]+(i===0?4:-4)));fighters[opp].classList.add('hit');setTimeout(()=>fighters[opp].classList.remove('hit'),180);$('message').textContent=['POW!','BONK!','KAPOW!'][Math.floor(Math.random()*3)];}
+  else $('message').textContent='MISS!';
+ }
+ render();checkEnd();
+}
+function checkEnd(){if(hp[0]<=0||hp[1]<=0){game=false;let win=hp[0]>hp[1]?'PLAYER 1 WINS! 🏆':'PLAYER 2 WINS! 🏆';$('overlay').style.display='flex';$('overlay').innerHTML='<h1>'+win+'</h1><p>দারুণ লড়াই! আবার খেলবে?</p><button id="again">↻ REMATCH</button>';document.getElementById('again').onclick=reset;}}
+function reset(){hp=[100,100];x=[13,72];y=[0,0];energy=[35,35];time=99;paused=false;game=true;$('overlay').style.display='none';$('pause').textContent='Ⅱ PAUSE';$('message').textContent='FIGHT!';render()}
+$('start').onclick=reset;
+$('pause').onclick=()=>{if(!game)return;paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';$('message').textContent=paused?'PAUSED':''};
+document.querySelectorAll('[data-a]').forEach(b=>{let p=+b.dataset.p,a=b.dataset.a;const run=e=>{e.preventDefault();act(p,a)};b.addEventListener('pointerdown',run);b.addEventListener('contextmenu',e=>e.preventDefault())});
+document.addEventListener('keydown',e=>{if(keys[e.key])return;keys[e.key]=true;let map={a:[1,'left'],d:[1,'right'],w:[1,'jump'],f:[1,'punch'],g:[1,'kick'],h:[1,'special'],ArrowLeft:[2,'left'],ArrowRight:[2,'right'],ArrowUp:[2,'jump'],k:[2,'punch'],l:[2,'kick'],';':[2,'special']};if(map[e.key]){e.preventDefault();act(...map[e.key])}});
+document.addEventListener('keyup',e=>keys[e.key]=false);
+setInterval(()=>{if(game&&!paused){time--;energy=energy.map(v=>Math.min(100,v+1));if(time<=0){game=false;$('overlay').style.display='flex';$('overlay').innerHTML='<h1>TIME UP!</h1><p>'+(hp[0]===hp[1]?'DRAW!':hp[0]>hp[1]?'PLAYER 1 WINS!':'PLAYER 2 WINS!')+'</p><button id="again">REMATCH</button>';document.getElementById('again').onclick=reset;}render()}},1000);
+render();
+</script></body></html>
